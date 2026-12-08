@@ -45,6 +45,9 @@ def main():
         sys.exit("entry must be exactly one sentence")
     if line != line.strip() or not line.strip():
         sys.exit("entry must not be blank or padded")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
+        sys.exit("entry must hold no control character")
+    line.encode("utf-8")  # fail loudly if the sentence is not valid UTF-8
     path = entry_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "wb") as handle:
